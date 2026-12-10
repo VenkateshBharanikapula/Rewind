@@ -161,43 +161,47 @@ rewind investigate --problem slow_pc --time "14:00" --explain --report html
 Rewind is built as a modular Python application.
 
 ```text
-src/rewind/
-├── actions/        # System actions and undo
-├── cli/            # Command-line interface
-├── collectors/     # System information collection
-│   └── windows/    # Windows-specific collectors
-├── config/         # Application settings
-├── core/           # Shared infrastructure
-├── correlation/    # Event correlation
-├── database/       # SQLite persistence
-├── diagnostics/    # System diagnostics
-├── diff/           # Change detection
-├── domain/         # Domain models
-├── history/        # Historical data management
-├── incidents/      # Investigation workflows
-├── monitor/        # Background monitoring
-├── normalization/  # Data normalization
-├── reports/        # Report generation
-├── search/         # Historical search
-├── services/       # Shared application services
-├── significance/   # Change scoring
-├── simulation/     # Demonstration scenarios
-├── snapshots/      # Snapshot engine
-├── timeline/       # Timeline construction
-├── ui/             # PySide6 application
-└── windows/        # Windows integration
-
-tests/
-├── fixtures/
-├── integration/
-├── simulation/
-├── ui/
-├── unit/
-└── windows/
-
-docs/
-scripts/
-migrations/
+rewind/
+├── src/
+│   └── rewind/
+│       ├── core/
+│       ├── config/
+│       ├── domain/
+│       ├── database/
+│       ├── collectors/
+│       │   └── windows/
+│       ├── normalization/
+│       ├── snapshots/
+│       ├── diff/
+│       ├── significance/
+│       ├── timeline/
+│       ├── correlation/
+│       ├── incidents/
+│       ├── reports/
+│       ├── search/
+│       ├── monitor/
+│       ├── windows/
+│       ├── simulation/
+│       ├── services/          # Shared facade for CLI and UI
+│       ├── cli/
+│       └── ui/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── windows/
+│   ├── simulation/
+│   └── fixtures/
+│
+├── docs/
+├── scripts/
+├── migrations/
+│
+├── .gitignore
+├── README.md
+├── pyproject.toml
+├── requirements.txt
+└── requirements-dev.txt
 ```
 
 ### Technology
