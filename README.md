@@ -1,125 +1,134 @@
 # Rewind
 
-**Remember what changed. Understand what happened.**
-
-Rewind is a local-first Windows system monitoring and investigation tool that maintains a historical record of meaningful system changes.
-
-When your PC becomes slow, behaves unexpectedly, or develops a problem, Rewind helps you investigate its history. Compare system states, examine individual changes, explore related events, and understand what happened around the time a problem appeared.
-
-Rewind doesn't pretend to identify the definitive cause of a problem. Instead, it collects evidence, identifies correlations, and explains why particular changes may be significant.
-
-**Version:** 0.5  
-**Platform:** Windows 10 / 11  
-**Python:** 3.12+
+<p align="center">
+  <strong>Remember what changed. Find out why.</strong>
+  <br />
+  A historical system investigation tool for Windows.
+</p>
 
 ---
 
-## Features
+Rewind gives your Windows PC a memory.
 
-### System History
-- Scheduled lightweight snapshots every 10 minutes and full snapshots every 45 minutes.
-- Additional snapshots triggered by relevant system events.
-- Version-aware storage that avoids repeatedly storing unchanged items.
-- Historical records of system configuration and activity.
+It records meaningful changes to your system over time, allowing you to investigate problems by looking back at what happened before they appeared.
 
-### Change Detection
-- Detects added, removed, and modified system components.
-- Converts technical differences into readable descriptions.
-- Compares previous and current system states.
-- Assigns significance levels from INFO to CRITICAL.
+Instead of relying on guesswork, Rewind lets you compare historical system states, trace changes, examine related events, and understand the evidence behind potential correlations.
 
-### Investigation & Correlation
-- Groups related changes into meaningful activities.
-- Builds a chronological timeline of system events.
-- Provides guided investigation through **Why Is My PC Different?**
-- Displays explanations behind correlation and significance scores.
-- Supports before-and-after comparisons.
-
-### System Monitoring
-- Software and application tracking.
-- Windows services and startup configuration.
-- Drivers and network information.
-- Process tracking using process names and CPU/memory usage.
-- CPU, memory, boot, and storage history.
-- Boot performance analysis.
-- CPU temperature readings when supported sensor sources are available.
-
-### Desktop & CLI
-- PySide6 desktop application.
-- Command-line interface.
-- System tray support.
-- Dark and light themes with five accent colours.
-- Global search with live suggestions.
-- Background data loading and virtualized lists.
-- HTML, JSON, CSV, and PDF report exports.
-
-### Additional Tools
-- Diagnostics through `rewind doctor`.
-- Optional startup management with confirmation and undo.
-- Automatic monitoring at sign-in.
-- Simulation mode with isolated demonstration data.
-- PyInstaller-based executable build script.
+**Rewind is not a system cleaner or an antivirus. It is a tool for understanding your system.**
 
 ---
 
-## Screenshots
+## Why Rewind?
 
-*Application screenshots can be added here as the desktop interface is documented.*
+A computer rarely becomes unreliable without something changing.
+
+An application gets installed. A service configuration changes. A driver is updated. A startup entry appears. Individually, these events may seem insignificant. Together, they can provide useful clues when something goes wrong.
+
+Windows provides several tools for inspecting the current system state, but reconstructing its history across multiple system components can be difficult.
+
+Rewind addresses that gap by maintaining a structured, searchable history of system changes.
+
+## Capabilities
+
+| Area | Functionality |
+|---|---|
+| Snapshot Engine | Scheduled and event-triggered system snapshots |
+| Change Detection | Identification of added, removed, and modified items |
+| Historical Storage | Version-aware storage that avoids duplicating unchanged records |
+| Timeline | Chronological grouping of related system events |
+| Correlation Engine | Identification and ranking of potentially related changes |
+| Investigation | Guided analysis and before/after comparisons |
+| Significance Analysis | INFO-to-CRITICAL classifications with explanations |
+| System History | Applications, services, startup, drivers, processes, and hardware metrics |
+| Reports | HTML, JSON, CSV, and PDF exports |
+| Search | Search across historical records |
+| Diagnostics | Collector diagnostics and system health information |
+
+## Investigation, Not Guesswork
+
+Rewind is designed around evidence rather than assumptions.
+
+Every investigated change has historical context. Related events can be grouped into activities, and correlation scores include explanations of the factors behind them.
+
+Rewind does not claim that a correlation proves causation. It helps narrow down what deserves investigation.
+
+## Desktop Experience
+
+Rewind includes a PySide6 desktop application and a command-line interface.
+
+The desktop application provides:
+
+- Historical system dashboards.
+- Timeline and change exploration.
+- Guided investigation.
+- Snapshot browsing and comparison.
+- Security and diagnostics views.
+- Global search.
+- Dark and light themes.
+- Background data loading and system tray support.
+
+## Privacy by Design
+
+Rewind is local-first.
+
+System history is stored on the computer being monitored. No cloud account, telemetry service, or external history server is required.
+
+Rewind does not collect file contents, browsing history, keystrokes, screenshots, or clipboard contents. Environment-variable values identified by sensitive names such as `TOKEN`, `KEY`, and `PASSWORD` are excluded from storage.
+
+The application is read-only by default. Optional startup-management operations require confirmation and support undo.
+
+See [Privacy](docs/privacy.md) and [Security](docs/security.md).
 
 ---
 
 ## Installation
 
-### Requirements
+**Requirements**
 
 - Windows 10 or Windows 11
 - Python 3.12+
 - pip
 
-### 1. Clone the repository
+Clone the repository:
 
 ```powershell
 git clone https://github.com/YOUR-USERNAME/rewind.git
 cd rewind
 ```
 
-### 2. Create and activate a virtual environment
+Create and activate a virtual environment:
 
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+Install the application and development dependencies:
 
 ```powershell
 pip install -e ".[gui,service,dev]"
 ```
 
----
-
-## Quick Start
-
-It is recommended to try simulation mode before collecting real system history.
+## Getting Started
 
 ### Try the simulation
+
+Rewind includes a scripted demonstration that uses a separate database, keeping simulated activity isolated from real system history.
 
 ```powershell
 rewind simulate --scenario demo-slowdown
 rewind-gui --sim
 ```
 
-Simulation mode uses a separate database and does not mix demonstration data with real system history.
+### Monitor your system
 
-### Start monitoring
-
-Create an initial system snapshot:
+Create an initial snapshot:
 
 ```powershell
 rewind snapshot
 ```
 
-Start the monitor:
+Start monitoring:
 
 ```powershell
 rewind monitor
@@ -131,241 +140,138 @@ Launch the desktop application:
 rewind-gui
 ```
 
-### Investigate system activity
-
-View recent changes:
+### Investigate changes
 
 ```powershell
 rewind changes --since 7d
-```
-
-Investigate a potential performance issue:
-
-```powershell
-rewind investigate --problem slow_pc --time "14:00" --explain --report html
-```
-
-Check system collector diagnostics:
-
-```powershell
 rewind doctor
-```
-
-Explore boot, health, and storage history:
-
-```powershell
 rewind boot
 rewind health --range 30d
 rewind storage
 ```
 
-### Startup management
-
-Disable a startup application:
+Generate an investigation report:
 
 ```powershell
-rewind startup --disable "Discord"
+rewind investigate --problem slow_pc --time "14:00" --explain --report html
 ```
-
-Undo a previous action:
-
-```powershell
-rewind actions undo <id>
-```
-
-Startup management requires confirmation.
-
----
-
-## Background Monitoring
-
-Rewind supports both background execution and Windows Service integration.
-
-**Background monitoring:**
-
-```powershell
-rewind monitor
-```
-
-A helper script is also available:
-
-```powershell
-scripts\start-monitor.ps1
-```
-
-**Windows Service:**
-
-Run PowerShell as Administrator:
-
-```powershell
-python -m rewind.windows.service install
-python -m rewind.windows.service start
-```
-
-The Windows Service implementation requires `pywin32`.
-
----
 
 ## Architecture
 
-Rewind uses a modular architecture that separates collection, storage, analysis, and presentation.
-
-| Component | Responsibility |
-|---|---|
-| Collectors | Collect system information |
-| Snapshots | Capture historical system states |
-| Database | Persist historical records using SQLite |
-| Diff Engine | Detect differences between snapshots |
-| Normalization | Standardize collected information |
-| Significance | Evaluate the importance of changes |
-| Correlation | Identify relationships between events |
-| Timeline | Organize related events chronologically |
-| Incidents | Support guided investigation |
-| Reports | Generate and export investigation reports |
-| Search | Search historical system records |
-| Monitor | Coordinate scheduled background collection |
-| CLI | Provide command-line access |
-| UI | Provide the PySide6 desktop application |
-
-### Project Structure
+Rewind is built as a modular Python application.
 
 ```text
-rewind/
-├── docs/                   # Technical documentation
-├── migrations/             # Migration documentation
-├── scripts/                # Build, benchmark and development tools
-├── src/
-│   └── rewind/
-│       ├── actions/
-│       ├── cli/
-│       ├── collectors/
-│       │   └── windows/
-│       ├── config/
-│       ├── core/
-│       ├── correlation/
-│       ├── database/
-│       ├── diagnostics/
-│       ├── diff/
-│       ├── domain/
-│       ├── history/
-│       ├── incidents/
-│       ├── monitor/
-│       ├── normalization/
-│       ├── reports/
-│       ├── search/
-│       ├── services/
-│       ├── significance/
-│       ├── simulation/
-│       ├── snapshots/
-│       ├── timeline/
-│       ├── ui/
-│       └── windows/
-├── tests/
-│   ├── fixtures/
-│   ├── integration/
-│   ├── simulation/
-│   ├── ui/
-│   ├── unit/
-│   └── windows/
-├── .gitignore
-├── pyproject.toml
-├── README.md
-├── requirements.txt
-└── requirements-dev.txt
+src/rewind/
+├── actions/        # System actions and undo
+├── cli/            # Command-line interface
+├── collectors/     # System information collection
+│   └── windows/    # Windows-specific collectors
+├── config/         # Application settings
+├── core/           # Shared infrastructure
+├── correlation/    # Event correlation
+├── database/       # SQLite persistence
+├── diagnostics/    # System diagnostics
+├── diff/           # Change detection
+├── domain/         # Domain models
+├── history/        # Historical data management
+├── incidents/      # Investigation workflows
+├── monitor/        # Background monitoring
+├── normalization/  # Data normalization
+├── reports/        # Report generation
+├── search/         # Historical search
+├── services/       # Shared application services
+├── significance/   # Change scoring
+├── simulation/     # Demonstration scenarios
+├── snapshots/      # Snapshot engine
+├── timeline/       # Timeline construction
+├── ui/             # PySide6 application
+└── windows/        # Windows integration
+
+tests/
+├── fixtures/
+├── integration/
+├── simulation/
+├── ui/
+├── unit/
+└── windows/
+
+docs/
+scripts/
+migrations/
 ```
 
----
+### Technology
 
-## Development & Testing
+- Python 3.12+
+- PySide6 / Qt
+- SQLite
+- Windows APIs and WMI
+- Python dataclasses
+- unittest / pytest
+- PyInstaller
 
-Run the test suite using `unittest`:
+## Development
+
+Run the test suite:
 
 ```powershell
 python -m unittest discover -s tests -t .
 ```
 
-Alternatively, use pytest:
+Or:
 
 ```powershell
 pytest
 ```
 
-For execution directly from the source tree:
-
-```powershell
-$env:PYTHONPATH = "src"
-```
-
 Windows-specific live collector tests are located in `tests/windows/`.
 
-The test suite also includes unit, integration, simulation, and Qt-based UI regression tests.
-
-### Building
-
-Rewind includes a PyInstaller build script:
+Build the executable:
 
 ```powershell
 scripts\build_exe.ps1
 ```
 
-A complete Windows installer or MSIX package is not currently included.
+## Current Status
 
----
+**Version 0.5**
 
-## Privacy & Security
+Version 0.5 focuses on application performance, responsiveness, and diagnostics.
 
-Rewind is designed around local data storage and minimal collection.
+Notable improvements include:
 
-- System history is stored locally.
-- No cloud account is required.
-- No telemetry or activity tracking.
-- File contents are not collected.
-- Browsing history, keystrokes, screenshots, and clipboard contents are not accessed.
-- Environment-variable values with potentially sensitive names, such as `TOKEN`, `KEY`, and `PASSWORD`, are excluded from storage.
+- Virtualized lists and cached rendering.
+- Background data loading with per-thread database connections.
+- Lazy screen initialization.
+- Demand-driven sensor collection.
+- New Security and Diagnostics screens.
+- Improved loading, empty, and error states.
+- GUI benchmarking and screenshot utilities.
+- Real-Qt UI regression tests.
 
-Rewind is read-only by default. Optional startup management operations require explicit confirmation and support undo.
+See [Performance Analysis](docs/perf/analysis.md) for implementation details.
 
-For more information:
+### Known Limitations
 
-- [Privacy](docs/privacy.md)
-- [Security](docs/security.md)
-
----
-
-## Design Considerations & Limitations
-
-- **Correlation is not causation.** Rewind identifies relationships between events; it does not claim to establish definitive root causes.
-- **Change timestamps:** Windows event information is used when available. Otherwise, timestamps represent when a change was first observed.
-- **Hardware sensors:** Temperature readings depend on the availability of compatible sensor sources.
-- **Registry monitoring:** Registry watchers provide additional snapshot triggers. Periodic reconciliation remains the primary source of truth.
-- **Driver signatures:** Authenticode verification is not implemented. Driver signature information is populated using available WMI data.
-- **Windows validation:** Collector behaviour and GUI rendering can vary across Windows configurations. Further real-world testing is important.
-- **Database:** The current data layer uses Python's built-in `sqlite3` module and dataclasses. SQL operations are centralized in `database/repository.py`.
-
----
+- Correlation scores indicate relationships, not proven causes.
+- Changes are timestamped using Windows events when available; otherwise, the first observation time is used.
+- Hardware temperature readings depend on compatible sensor availability.
+- Registry watchers are supplementary; periodic reconciliation remains the source of truth.
+- Authenticode signature verification is not implemented.
+- Windows collector and GUI behaviour require validation across different hardware and Windows configurations.
+- The application uses the built-in SQLite module and dataclasses rather than SQLAlchemy or Pydantic.
+- An executable build script is available, but a complete installer/MSIX package is not included.
 
 ## Documentation
 
-Detailed technical documentation is available in [`docs/`](docs/), including:
+Technical documentation is maintained in [`docs/`](docs/).
 
-- Architecture and database design.
-- Snapshot and diff engine implementation.
-- Windows collectors.
-- Event correlation and significance scoring.
-- Privacy and security.
-- Desktop UI architecture and design.
-- Performance analysis and testing.
-
----
-
-## License
-
-No open-source license has been added yet. Until one is specified, the repository is subject to the copyright holder's applicable rights.
+Topics include architecture, database design, snapshot processing, change detection, correlation, significance scoring, Windows collectors, security, privacy, UI design, and testing.
 
 ---
 
 <p align="center">
-
-**Rewind — Remember what changed. Understand what happened.**
-
+  <strong>Rewind</strong>
+  <br />
+  Your system has a history. Now you can explore it.
 </p>
