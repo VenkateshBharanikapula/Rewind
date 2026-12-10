@@ -1,0 +1,71 @@
+{
+  "status()": {
+    "ms": 0.3,
+    "sql": 6
+  },
+  "hub_stats()": {
+    "ms": 0.47,
+    "sql": 10
+  },
+  "what_changed(7d)": {
+    "ms": 2.38,
+    "sql": 1
+  },
+  "timeline(7d)": {
+    "ms": 2.38,
+    "sql": 2
+  },
+  "timeline(30d)": {
+    "ms": 9.74,
+    "sql": 2
+  },
+  "entities(application)": {
+    "ms": 2.04,
+    "sql": 1
+  },
+  "entities(service)": {
+    "ms": 1.57,
+    "sql": 1
+  },
+  "entity_history(app)": {
+    "ms": 2.14,
+    "sql": 4
+  },
+  "snapshots(300)": {
+    "ms": 1.4,
+    "sql": 1
+  },
+  "snapshot_state(latest)": {
+    "ms": 5.67,
+    "sql": 2
+  },
+  "compare_snapshots(first,last)": {
+    "ms": 14.05,
+    "sql": 6
+  },
+  "search('update')": {
+    "ms": 1.43,
+    "sql": 3
+  },
+  "boot_analysis()": {
+    "ms": 0.88,
+    "sql": 3
+  },
+  "health_series(30d)": {
+    "ms": 8.44,
+    "sql": 8
+  },
+  "storage_report(7d)": {
+    "ms": 2.76,
+    "sql": 5
+  },
+  "investigate(slow_pc,3d ago)": {
+    "ms": 16.34,
+    "sql": 46
+  },
+  "take_snapshot(full, ~1500 items)": {
+    "ms": 37.35,
+    "sql": 0
+  },
+  "_db_mb": 14.9
+}

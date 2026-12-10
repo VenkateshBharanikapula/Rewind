@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rewind-windows"
+version = "0.5.0"
+description = "Rewind - remember what changed. Local-first Windows system history and change investigation."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["psutil>=5.9"]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+service = ["pywin32>=306"]
+dev = ["pytest>=8", "pyinstaller>=6"]
+
+[project.scripts]
+rewind = "rewind.cli.main:main"
+
+[project.gui-scripts]
+rewind-gui = "rewind.ui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rewind = ["database/migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+    "E501",    # long lines: the UI code builds long f-strings deliberately
+    "E701", "E702", "E731",
+    "SIM105", "SIM108", "SIM117",
+    "RUF001", "RUF002", "RUF003",   # typographic characters in UI strings are intentional
+    "RUF012", "RUF005", "B904", "B008",
+    "UP035", "UP037",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["rewind"]
